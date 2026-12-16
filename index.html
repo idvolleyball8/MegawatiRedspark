@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megawati Redspark Live</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#c90020;
+ padding:17px;
+ text-align:center;
+ font-size:21px;
+ font-weight:bold;
+}
+.container{
+ max-width:900px;
+ margin:auto;
+ padding:15px;
+}
+.player{
+ background:#000;
+ border-radius:10px;
+ overflow:hidden;
+}
+video{
+ width:100%;
+ display:block;
+ aspect-ratio:16/9;
+ background:#000;
+}
+.controls{
+ display:flex;
+ gap:10px;
+ margin-top:15px;
+}
+button,select{
+ padding:12px;
+ border:0;
+ border-radius:6px;
+ background:#c90020;
+ color:white;
+ font-size:14px;
+}
+select{flex:1}
+button{cursor:pointer}
+.status{
+ margin-top:12px;
+ color:#aaa;
+ font-size:13px;
+}
+footer{
+ text-align:center;
+ color:#777;
+ font-size:12px;
+ margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<header>MEGAWATI REDSPARK</header>
+
+<div class="container">
+ <div class="player">
+  <video id="video" controls playsinline></video>
+ </div>
+
+ <div class="controls">
+  <select id="quality">
+   <option value="-1">Auto Quality</option>
+  </select>
+  <button onclick="playVideo()">PUTAR ULANG</button>
+ </div>
+
+ <div class="status" id="status">
+  Menghubungkan ke streaming...
+ </div>
+
+ <footer>
+  MEGAWATI REDSPARK LIVE PLAYER
+ </footer>
+</div>
+
+<script>
+const streamURL =
+"https://edg02.smytdryt.live/eed96cebfc24f6aab32ac";
+
+const video = document.getElementById("video");
+const quality = document.getElementById("quality");
+const statusText = document.getElementById("status");
+
+let hls;
+
+function playVideo(){
+ if(Hls.isSupported()){
+  if(hls) hls.destroy();
+
+  hls = new Hls({
+   enableWorker:true,
+   capLevelToPlayerSize:false
+  });
+
+  hls.loadSource(streamURL);
+  hls.attachMedia(video);
+
+  hls.on(Hls.Events.MANIFEST_PARSED, function(){
+   statusText.textContent="Streaming siap diputar";
+   quality.innerHTML='<option value="-1">Auto Quality</option>';
+
+   hls.levels.forEach((level,index)=>{
+    let option=document.createElement("option");
+    option.value=index;
+    option.textContent=level.height+"p";
+    quality.appendChild(option);
+   });
+  });
+
+  hls.on(Hls.Events.ERROR,function(event,data){
+   if(data.fatal){
+    statusText.textContent="Koneksi gagal: "+data.type;
+   }
+  });
+
+  quality.onchange=function(){
+   hls.currentLevel=parseInt(quality.value);
+  };
+
+ }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+  video.src=streamURL;
+  statusText.textContent="Streaming siap diputar";
+ }else{
+  statusText.textContent="Browser tidak mendukung HLS";
+ }
+}
+
+playVideo();
+</script>
+
+</body>
+</html>
