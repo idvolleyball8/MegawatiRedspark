@@ -114,7 +114,7 @@
 <div class="container">
 
   <header>
-    <h1>CHZZK LIVE PLAYER</h1>
+    <h1>MegawatiRedSpark LIVE PLAYER</h1>
     <p>Live Streaming Player</p>
   </header>
 
@@ -148,7 +148,7 @@
   </div>
 
   <div class="footer">
-    CHZZK Live Player | GitHub Pages
+    MegawatiRedSpark Live Player | GitHub Pages
   </div>
 
 </div>
@@ -161,15 +161,17 @@
   const refreshBtn = document.getElementById("refreshBtn");
 
   // URL STREAM CHZZK
-  const streams = {
-    "1080": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0004/czuroveikaf2xymtmgkt2gtul7jcs12qfgvl/hdntl=st%3d1797741893%7eexp%3d1797803103%7eacl%3d%2a%2fczuroveikaf2xymtmgkt2gtul7jcs12qfgvl%2f%2a%7edata%3dhdntl%7ehmac%3d1148588c1c6a7e2aa159b9bd11637b238071b80540d27ad009bd6920d30443ee/1080p/z2zgfpifumlniefhrz71lqy7jcs12qfemw_hls_chunklist.m3u8",
+  
+const streams = {
+  "1080": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0002/02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6/hdntl=st%3d1797749205%7eexp%3d1797810415%7eacl%3d%2a%2f02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6%2f%2a%7edata%3dhdntl%7ehmac%3d540be60fcb4f497e4734240e07bbbd2edf5c2063cf7640e0164eda55bebe1152/1080p/3klq1u2gdfyqtdktgixrct5bpo0nyl27z8_hls_chunklist.m3u8",
 
-    "720": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0004/czuroveikaf2xymtmgkt2gtul7jcs12qfgvl/hdntl=st%3d1797741893%7eexp%3d1797803103%7eacl%3d%2a%2fczuroveikaf2xymtmgkt2gtul7jcs12qfgvl%2f%2a%7edata%3dhdntl%7ehmac%3d1148588c1c6a7e2aa159b9bd11637b238071b80540d27ad009bd6920d30443ee/720p/z2zgfpifumlniefhrz71lqy7jcs12qfemw_hls_chunklist.m3u8",
+  "720": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0002/02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6/hdntl=st%3d1797749205%7eexp%3d1797810415%7eacl%3d%2a%2f02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6%2f%2a%7edata%3dhdntl%7ehmac%3d540be60fcb4f497e4734240e07bbbd2edf5c2063cf7640e0164eda55bebe1152/720p/3klq1u2gdfyqtdktgixrct5bpo0nyl27z8_hls_chunklist.m3u8",
 
-    "480": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0004/czuroveikaf2xymtmgkt2gtul7jcs12qfgvl/hdntl=st%3d1797741893%7eexp%3d1797803103%7eacl%3d%2a%2fczuroveikaf2xymtmgkt2gtul7jcs12qfgvl%2f%2a%7edata%3dhdntl%7ehmac%3d1148588c1c6a7e2aa159b9bd11637b238071b80540d27ad009bd6920d30443ee/480p/z2zgfpifumlniefhrz71lqy7jcs12qfemw_hls_chunklist.m3u8",
+  "480": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0002/02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6/hdntl=st%3d1797749205%7eexp%3d1797810415%7eacl%3d%2a%2f02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6%2f%2a%7edata%3dhdntl%7ehmac%3d540be60fcb4f497e4734240e07bbbd2edf5c2063cf7640e0164eda55bebe1152/480p/3klq1u2gdfyqtdktgixrct5bpo0nyl27z8_hls_chunklist.m3u8",
 
-    "360": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0004/czuroveikaf2xymtmgkt2gtul7jcs12qfgvl/hdntl=st%3d1797741893%7eexp%3d1797803103%7eacl%3d%2a%2fczuroveikaf2xymtmgkt2gtul7jcs12qfgvl%2f%2a%7edata%3dhdntl%7ehmac%3d1148588c1c6a7e2aa159b9bd11637b238071b80540d27ad009bd6920d30443ee/360p/z2zgfpifumlniefhrz71lqy7jcs12qfemw_hls_chunklist.m3u8"
-  };
+  "360": "https://ex-nlive-streaming.navercdn.com/chzzk/lip2_kr/cflexnmss2u0002/02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6/hdntl=st%3d1797749205%7eexp%3d1797810415%7eacl%3d%2a%2f02zd2po2mjqag0ehmtf7h0hq9spo0nyl2bj6%2f%2a%7edata%3dhdntl%7ehmac%3d540be60fcb4f497e4734240e07bbbd2edf5c2063cf7640e0164eda55bebe1152/360p/3klq1u2gdfyqtdktgixrct5bpo0nyl27z8_hls_chunklist.m3u8"
+};
+
 
   let hls = null;
 
